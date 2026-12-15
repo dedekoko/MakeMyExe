@@ -1,0 +1,11 @@
+{
+  "notApplicable": {
+    "ui-strings": "أداة سطر أوامر بلا واجهة",
+    "ui-icons": "أداة سطر أوامر بلا واجهة",
+    "fluent-ui": "أداة سطر أوامر بلا واجهة",
+    "config-guard": "لا قيم تشغيل ولا أسرار؛ المدخلات معاملات سطر أوامر",
+    "error-reporting": "سكربتات بناء تكتب سجلّها في work/<الإصدار>/build.log ولا برنامج يُشغَّل عند المستخدم",
+    "self-spread": "ليست تطبيق جوال"
+  },
+  "ignorePaths": ["work/", "dist/", "proof/out/", "progress/"]
+}

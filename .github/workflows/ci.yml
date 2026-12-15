@@ -1,0 +1,25 @@
+name: CI
+# Minutes-saving rules (global requests item 11): no runs on drafts, no re-run on main after merge
+# (the PR head was already checked), one job. Windows is required: the bootloader needs MSVC.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    if: github.event.pull_request.draft == false
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests (all cores)
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pytest
+      - name: Build bootloader from source (MSVC) and verify hashes
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-bootloader.ps1 -PyInstallerVersion 6.22.3 -Python (Get-Command python).Source -NoWindow
