@@ -14,6 +14,7 @@ Output: dist\<version>\pyinstaller-<version>-py3-none-any.whl and bootloader-has
 .PARAMETER Python              Python executable that runs waf and pip (default: `py -3.12`).
 .PARAMETER NoCfg               Pass --no-cfg to waf (disables Control Flow Guard; see the official docs).
 .PARAMETER NoWindow            Do not open the progress window.
+.PARAMETER OutRoot             Folder for work\, dist\ and progress\ (default: the repository root).
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File scripts\build-bootloader.ps1 -PyInstallerVersion 6.22.3
@@ -22,10 +23,11 @@ param(
     [string]$PyInstallerVersion = '6.22.3',
     [string]$Python = '',
     [switch]$NoCfg,
-    [switch]$NoWindow
+    [switch]$NoWindow,
+    [string]$OutRoot = ''
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path $PSScriptRoot
+$root = if ($OutRoot) { $OutRoot } else { Split-Path $PSScriptRoot }
 . (Join-Path $PSScriptRoot 'progress.ps1')
 
 $ver = $PyInstallerVersion
@@ -74,7 +76,8 @@ try {
     # 2. Extract
     $stage = 2; Set-Stage 2 running
     $tgz = Get-ChildItem "$work\sdist\*.tar.gz" | Select-Object -First 1
-    Invoke-Logged 'extract' { tar -xzf $tgz.FullName -C $work }
+    # Windows' own bsdtar: GNU tar from Git (if first on PATH) reads "C:" as a remote host.
+    Invoke-Logged 'extract' { & "$env:SystemRoot\System32\tar.exe" -xzf $tgz.FullName -C $work }
     $src = Join-Path $work "pyinstaller-$ver"
     $bootOut = Join-Path $src 'PyInstaller\bootloader\Windows-64bit-intel'
     # Remove the prebuilt binaries so only freshly built ones can end up in the wheel.

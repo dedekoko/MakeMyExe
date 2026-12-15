@@ -1,0 +1,18 @@
+{
+  "_font": "Segoe Fluent Icons",
+  "app": { "glyph": "", "color": "#0067C0" },
+  "build": { "glyph": "", "color": "#0F7B0F" },
+  "stop": { "glyph": "", "color": "#C42B1C" },
+  "folder": { "glyph": "", "color": "#C19C00" },
+  "file": { "glyph": "", "color": "#0067C0" },
+  "python": { "glyph": "", "color": "#3776AB" },
+  "settings": { "glyph": "", "color": "#6B69D6" },
+  "report": { "glyph": "", "color": "#CA5010" },
+  "shield": { "glyph": "", "color": "#0F7B0F" },
+  "image": { "glyph": "", "color": "#B146C2" },
+  "ok": { "glyph": "", "color": "#0F7B0F" },
+  "fail": { "glyph": "", "color": "#C42B1C" },
+  "running": { "glyph": "", "color": "#0067C0" },
+  "pending": { "glyph": "", "color": "#8A8A8A" },
+  "warning": { "glyph": "", "color": "#C19C00" }
+}

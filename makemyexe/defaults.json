@@ -1,0 +1,9 @@
+{
+  "pyinstaller_version": "6.22.3",
+  "base_python": "",
+  "windowed": true,
+  "onefile": true,
+  "scan_after_build": true,
+  "output_dir": "",
+  "theme": "system"
+}

@@ -5,6 +5,7 @@ that the installed bootloaders are the ones built here.
 
 .PARAMETER Python              python.exe of the target environment (for example <project>\.venv\Scripts\python.exe).
 .PARAMETER PyInstallerVersion  Version folder under dist\ (default 6.22.3).
+.PARAMETER OutRoot             Folder holding dist\ (default: the repository root).
 
 Exit code 0 only when the install succeeded and every installed bootloader hash equals the built one.
 
@@ -13,10 +14,11 @@ powershell -ExecutionPolicy Bypass -File scripts\install-into.ps1 -Python "D:\pr
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Python,
-    [string]$PyInstallerVersion = '6.22.3'
+    [string]$PyInstallerVersion = '6.22.3',
+    [string]$OutRoot = ''
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path $PSScriptRoot
+$root = if ($OutRoot) { $OutRoot } else { Split-Path $PSScriptRoot }
 $dist = Join-Path $root "dist\$PyInstallerVersion"
 $whl = Get-ChildItem "$dist\pyinstaller-$PyInstallerVersion-*.whl" -ErrorAction SilentlyContinue | Select-Object -First 1
 $manifest = Join-Path $dist 'bootloader-hashes.json'
