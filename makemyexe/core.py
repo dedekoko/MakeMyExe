@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
-from .support import APP, data_dir, scripts_dir
+from .support import APP, data_dir, scripts_dir, t
 
 log = logging.getLogger(APP)
 Emit = Callable[..., None]
@@ -186,7 +186,7 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
     try:
         script = req.script.resolve()
         if not script.is_file():
-            raise BuildError(f"script not found: {script}")
+            raise BuildError(t("err.script_missing", path=script))
         req.script = script
 
         # 1. Python environment
@@ -196,7 +196,7 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
         if python is None:
             python = _private_venv(req, runner)
         if not Path(python).is_file():
-            raise BuildError(f"python not found: {python}")
+            raise BuildError(t("err.python_missing", path=python))
         version = req.pyinstaller_version or installed_pyinstaller(Path(python)) or req.default_version
         emit("line", text=f"Python: {python}")
         emit("line", text=f"PyInstaller: {version}")
@@ -213,7 +213,7 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
             code, _ = runner.powershell("build-bootloader.ps1", "-PyInstallerVersion", version,
                                         "-Python", str(python), "-OutRoot", str(data_dir()), "-NoWindow")
             if code != 0:
-                raise BuildError("bootloader build failed")
+                raise BuildError(t("err.bootloader_failed"))
             emit("stage", n=2, state="done")
 
         # 3. Install it into the environment (verifies the installed hashes)
@@ -222,7 +222,7 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
         code, _ = runner.powershell("install-into.ps1", "-Python", str(python), "-PyInstallerVersion", version,
                                     "-OutRoot", str(data_dir()))
         if code != 0:
-            raise BuildError("installing the built bootloader failed")
+            raise BuildError(t("err.install_failed"))
         emit("stage", n=3, state="done")
 
         # 4. PyInstaller
@@ -231,12 +231,12 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
         workpath = data_dir() / "build" / (req.name or default_name(script))
         code, _ = runner.run([str(python), *pyinstaller_args(req, workpath)], cwd=script.parent)
         if code != 0:
-            raise BuildError("PyInstaller failed")
+            raise BuildError(t("err.pyinstaller_failed"))
         exe = output_path(req)
         if req.script.suffix.lower() == ".spec":
             exe = _newest_exe(req.output_dir or (script.parent / "dist")) or exe
         if not exe.exists():
-            raise BuildError(f"no output at {exe} (quarantined by real-time protection?)")
+            raise BuildError(t("err.no_output", path=exe))
         result["exe"] = str(exe)
         emit("stage", n=4, state="done")
 
@@ -270,19 +270,19 @@ def _private_venv(req: BuildRequest, runner: Runner) -> Path:
     """No project venv: a private one under %LOCALAPPDATA%\\MakeMyExe\\venvs, with requirements.txt if present."""
     base = find_base_python(req.base_python)
     if not base:
-        raise BuildError("no Python found to create a build environment")
+        raise BuildError(t("err.no_base_python"))
     key = hashlib.sha1(str(req.script.parent).lower().encode()).hexdigest()[:8]
     venv = data_dir() / "venvs" / f"{req.script.parent.name}-{key}"
     py = venv / "Scripts" / "python.exe"
     if not py.is_file():
         code, _ = runner.run([*base, "-m", "venv", str(venv)])
         if code != 0:
-            raise BuildError("creating the build environment failed")
+            raise BuildError(t("err.venv_failed"))
     reqs = req.script.parent / "requirements.txt"
     if reqs.is_file():
         code, _ = runner.run([str(py), "-m", "pip", "install", "--disable-pip-version-check", "-r", str(reqs)])
         if code != 0:
-            raise BuildError("installing requirements.txt failed")
+            raise BuildError(t("err.requirements_failed"))
     return py
 
 

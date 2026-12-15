@@ -23,6 +23,10 @@ FONT = ("Segoe UI", 10)
 FONT_TITLE = ("Segoe UI Semibold", 16)
 FONT_SECTION = ("Segoe UI Semibold", 11)
 TIP_BG, TIP_FG = "#C42B1C", "#FFFFFF"  # project tooltip: red, not the grey system one
+# sv-ttk draws with images and exposes no colors, so plain tk widgets take these (same values as the theme).
+PALETTE = {"light": {"window": "#FAFAFA", "field": "#FFFFFF", "text": "#1C1C1C"},
+           "dark": {"window": "#1C1C1C", "field": "#2B2B2B", "text": "#FAFAFA"}}
+MUTED_FG = {"light": "#5C5C5C", "dark": "#C8C8C8"}  # secondary text, >= 4.5:1 on the window background in each mode
 
 
 # ---------------------------------------------------------------- shared widgets
@@ -80,7 +84,7 @@ class Tooltip:
         self.tip = tw = tk.Toplevel(self.widget)
         tw.wm_overrideredirect(True)
         tk.Label(tw, text=self.text, bg=TIP_BG, fg=TIP_FG, font=("Segoe UI", 9), justify="right",
-                 wraplength=360, padx=10, pady=6, bd=0).pack()
+                 wraplength=360, padx=8, pady=4, bd=0).pack()
         tw.update_idletasks()
         tw.wm_geometry(f"+{max(0, x - tw.winfo_width())}+{y}")
 
@@ -95,7 +99,7 @@ class Tooltip:
 
 def section(parent, title_key: str, icon_name: str, images: IconImages) -> ttk.Frame:
     """A framed section with a colored icon and a right-aligned title; returns the inner frame."""
-    outer = ttk.Frame(parent, style="Card.TFrame", padding=(14, 10))
+    outer = ttk.Frame(parent, style="Card.TFrame", padding=(16, 12))
     head = ttk.Frame(outer)
     head.pack(fill="x", pady=(0, 8))
     ttk.Label(head, image=images.get(icon_name), style="TLabel").pack(side="right", padx=(8, 0))
@@ -138,12 +142,12 @@ class App:
             r.iconbitmap(default=str(ico))
         r.minsize(760, 720)
 
-        top = ttk.Frame(r, padding=(16, 14, 16, 10))
+        top = ttk.Frame(r, padding=(16, 16, 16, 8))
         top.pack(fill="x")
-        ttk.Label(top, image=self.images.get("app")).pack(side="right", padx=(10, 0))
+        ttk.Label(top, image=self.images.get("app")).pack(side="right", padx=(8, 0))
         ttk.Label(top, text=t("app.title"), font=FONT_TITLE).pack(side="right")
-        ttk.Label(top, text=t("app.version", version=app_version()), foreground="#8A8A8A").pack(side="left")
-        ttk.Label(r, text=t("app.subtitle"), anchor="e", justify="right").pack(fill="x", padx=16, pady=(0, 10))
+        ttk.Label(top, text=t("app.version", version=app_version()), style="Muted.TLabel").pack(side="left")
+        ttk.Label(r, text=t("app.subtitle"), anchor="e", justify="right").pack(fill="x", padx=16, pady=(0, 8))
 
         p = section(r, "section.project", "file", self.images)
         self._path_row(p, 0, "field.script", "script", self._pick_script, "tip.script")
@@ -156,7 +160,7 @@ class App:
         self._entry_row(o, 0, "field.pyinstaller", "version", "tip.pyinstaller")
         self._entry_row(o, 1, "field.extra", "extra", "tip.extra")
         checks = ttk.Frame(o)
-        checks.grid(row=2, column=0, columnspan=3, sticky="e", pady=(6, 0))
+        checks.grid(row=2, column=0, columnspan=3, sticky="e", pady=(8, 0))
         for key, var in (("opt.windowed", "windowed"), ("opt.onefile", "onefile"), ("opt.scan", "scan")):
             cb = ttk.Checkbutton(checks, text=t(key), variable=self.vars[var])
             cb.pack(side="right", padx=(12, 0))
@@ -178,12 +182,14 @@ class App:
         self.log = tk.Text(logf, height=10, wrap="none", font=("Consolas", 9), relief="flat", borderwidth=0)
         sb = ttk.Scrollbar(logf, orient="vertical", command=self.log.yview)
         self.log.configure(yscrollcommand=sb.set, state="disabled")
+        self.log.bind("<<ThemeChanged>>", lambda _e: self.log.after_idle(style_log, self.log), add="+")
+        style_log(self.log)
         sb.pack(side="right", fill="y")
         self.log.pack(side="left", fill="both", expand=True)
         self.result = ttk.Label(g, text="", anchor="e", justify="right", style="TLabel", wraplength=680)
         self.result.grid(row=len(core.STAGES) + 1, column=0, columnspan=3, sticky="ew", pady=(8, 0))
 
-        bar = ttk.Frame(r, padding=(16, 0, 16, 14))
+        bar = ttk.Frame(r, padding=(16, 0, 16, 16))
         bar.pack(fill="x", side="bottom")
         self.btn_build = ttk.Button(bar, text=t("btn.build"), image=self.images.get("build"), compound="right",
                                     style="Accent.TButton", command=self.start_build)
@@ -204,19 +210,19 @@ class App:
 
     def _entry_row(self, parent, row, label_key, var, tip_key=None):
         lab = ttk.Label(parent, text=t(label_key), style="TLabel", anchor="e")
-        lab.grid(row=row, column=2, sticky="e", padx=(8, 0), pady=3)
+        lab.grid(row=row, column=2, sticky="e", padx=(8, 0), pady=4)
         ent = ttk.Entry(parent, textvariable=self.vars[var])
-        ent.grid(row=row, column=0, columnspan=2, sticky="ew", pady=3)
+        ent.grid(row=row, column=0, columnspan=2, sticky="ew", pady=4)
         if tip_key:
             Tooltip(lab, t(tip_key))
         return ent
 
     def _path_row(self, parent, row, label_key, var, picker, tip_key=None):
         lab = ttk.Label(parent, text=t(label_key), style="TLabel", anchor="e")
-        lab.grid(row=row, column=2, sticky="e", padx=(8, 0), pady=3)
-        ttk.Entry(parent, textvariable=self.vars[var]).grid(row=row, column=1, sticky="ew", pady=3)
+        lab.grid(row=row, column=2, sticky="e", padx=(8, 0), pady=4)
+        ttk.Entry(parent, textvariable=self.vars[var]).grid(row=row, column=1, sticky="ew", pady=4)
         ttk.Button(parent, text=t("btn.browse"), image=self.images.get("folder"), compound="right",
-                   command=picker).grid(row=row, column=0, sticky="w", padx=(0, 8), pady=3)
+                   command=picker).grid(row=row, column=0, sticky="w", padx=(0, 8), pady=4)
         if tip_key:
             Tooltip(lab, t(tip_key))
 
@@ -354,6 +360,7 @@ class SettingsDialog:
         st = app.settings
         w = self.win = tk.Toplevel(app.root)
         w.title(t("settings.title"))
+        w.configure(bg=PALETTE[current_mode()]["window"])  # plain Toplevel is light grey in dark mode
         w.transient(app.root)
         w.grab_set()
         w.resizable(False, False)
@@ -371,18 +378,18 @@ class SettingsDialog:
         rows = (("settings.base_python", "base_python"), ("settings.default_version", "pyinstaller_version"),
                 ("settings.default_output", "output_dir"))
         for i, (key, var) in enumerate(rows):
-            ttk.Label(body, text=t(key), style="TLabel").grid(row=i, column=2, sticky="e", padx=(8, 0), pady=3)
-            ttk.Entry(body, textvariable=self.v[var], width=40).grid(row=i, column=0, columnspan=2, sticky="ew", pady=3)
-        ttk.Label(body, text=t("settings.theme"), style="TLabel").grid(row=3, column=2, sticky="e", padx=(8, 0), pady=3)
+            ttk.Label(body, text=t(key), style="TLabel").grid(row=i, column=2, sticky="e", padx=(8, 0), pady=4)
+            ttk.Entry(body, textvariable=self.v[var], width=40).grid(row=i, column=0, columnspan=2, sticky="ew", pady=4)
+        ttk.Label(body, text=t("settings.theme"), style="TLabel").grid(row=3, column=2, sticky="e", padx=(8, 0), pady=4)
         self.theme_names = {k: t(f"settings.theme.{k}") for k in ("system", "light", "dark")}
         combo = ttk.Combobox(body, state="readonly", values=list(self.theme_names.values()), justify="right")
         combo.set(self.theme_names.get(st["theme"], self.theme_names["system"]))
-        combo.grid(row=3, column=0, columnspan=2, sticky="ew", pady=3)
+        combo.grid(row=3, column=0, columnspan=2, sticky="ew", pady=4)
         self.combo = combo
         for i, (key, var) in enumerate((("opt.windowed", "windowed"), ("opt.onefile", "onefile"),
                                         ("opt.scan", "scan_after_build"))):
-            ttk.Checkbutton(body, text=t(key), variable=self.v[var]).grid(row=4 + i, column=0, columnspan=3, sticky="e", pady=2)
-        bar = ttk.Frame(w, padding=(16, 0, 16, 14))
+            ttk.Checkbutton(body, text=t(key), variable=self.v[var]).grid(row=4 + i, column=0, columnspan=3, sticky="e", pady=4)
+        bar = ttk.Frame(w, padding=(16, 0, 16, 16))
         bar.pack(fill="x")
         ttk.Button(bar, text=t("btn.save"), style="Accent.TButton", command=self.save).pack(side="right")
         ttk.Button(bar, text=t("btn.cancel"), command=w.destroy).pack(side="right", padx=(0, 8))
@@ -409,6 +416,20 @@ def apply_theme(choice: str) -> None:
     style = ttk.Style()
     for name in ("TLabel", "TButton", "TCheckbutton", "TEntry", "Card.TLabel"):
         style.configure(name, font=FONT)
+    style.configure("Muted.TLabel", font=FONT, foreground=MUTED_FG[current_mode()])
+
+
+def current_mode() -> str:
+    """The active sv-ttk mode, 'light' or 'dark'."""
+    return "dark" if sv_ttk.get_theme() == "dark" else "light"
+
+
+def style_log(text: tk.Text) -> None:
+    """Gives the plain tk.Text log the current theme's field colors and a 1px border (tk widgets ignore ttk themes)."""
+    mode = current_mode()
+    bg, fg, border = PALETTE[mode]["field"], PALETTE[mode]["text"], MUTED_FG[mode]
+    text.configure(bg=bg, fg=fg, insertbackground=fg, highlightthickness=1, highlightbackground=border,
+                   highlightcolor=border)
 
 
 def dpi_aware() -> None:
