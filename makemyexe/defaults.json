@@ -5,5 +5,9 @@
   "onefile": true,
   "scan_after_build": true,
   "output_dir": "",
-  "theme": "system"
+  "theme": "system",
+  "make_setup": false,
+  "add_to_path": false,
+  "publisher": "",
+  "iscc_path": ""
 }

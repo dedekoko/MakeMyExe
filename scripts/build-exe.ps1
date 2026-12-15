@@ -1,11 +1,12 @@
 <#
 .SYNOPSIS
-Builds release\MakeMyExe.exe with MakeMyExe's own source-built bootloader, scans it and smoke-tests it.
+Builds release\MakeMyExe.exe with MakeMyExe's own source-built bootloader, scans it, smoke-tests it, then
+makes release\MakeMyExe-Setup-<version>.exe with the new exe's own `setup` command (which scans the installer).
 
 .DESCRIPTION
 Every build raises PATCH in version.json (-KeepVersion rebuilds the same number, -Bump minor|major for the
 higher parts). The user's saved settings (%APPDATA%\MakeMyExe\settings.json) become the bundled defaults,
-except machine-specific keys (base_python, output_dir).
+except machine-specific keys (base_python, output_dir, iscc_path). The Setup needs Inno Setup 6.
 
 .PARAMETER KeepVersion         Rebuild with the current version number.
 .PARAMETER Bump                minor or major instead of patch.
@@ -60,7 +61,8 @@ Start-Progress -File (Join-Path $root 'progress\build-exe.status') -NoWindow:$No
     @{ Label = 'Bundled defaults from saved settings'; Expect = 1 },
     @{ Label = 'PyInstaller --onefile'; Expect = 4 },
     @{ Label = 'Defender scan'; Expect = 2 },
-    @{ Label = 'Smoke test (--version)'; Expect = 1 }
+    @{ Label = 'Smoke test (--version)'; Expect = 1 },
+    @{ Label = 'Setup installer + Defender scan'; Expect = 2 }
 )
 $stage = 0
 try {
@@ -94,7 +96,7 @@ try {
     if (Test-Path $saved) {
         $s = Get-Content $saved -Raw | ConvertFrom-Json
         foreach ($p in $s.PSObject.Properties) {
-            if ($p.Name -in 'base_python', 'output_dir') { continue }
+            if ($p.Name -in 'base_python', 'output_dir', 'iscc_path') { continue }
             if ($defaults.PSObject.Properties.Name -contains $p.Name) { $defaults.($p.Name) = $p.Value }
         }
         Add-Content $log "defaults overlaid from $saved" -Encoding utf8
@@ -155,13 +157,27 @@ VSVersionInfo(
     if ($LASTEXITCODE -ne 0 -or -not $info.Contains("`"version`": `"$version`"")) { throw "smoke test: info failed: $info" }
     $ErrorActionPreference = 'Stop'
     Set-Stage 7 done
+
+    # 8. Setup: made by the new exe itself (dogfooding the feature), with PATH so `MakeMyExe` works anywhere
+    $stage = 8; Set-Stage 8 running
+    $ErrorActionPreference = 'Continue'
+    & $exe setup $exe --name MakeMyExe --app-version $version --publisher dedekoko --add-to-path --out $release `
+        --icon (Join-Path $root 'makemyexe\app.ico') 2>&1 | ForEach-Object { "$_" } | Tee-Object -Variable setupOut | Out-Host
+    $setupCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    $setupOut | ForEach-Object { Add-Content -Path $log -Value $_ -Encoding utf8 }
+    $setup = Join-Path $release "MakeMyExe-Setup-$version.exe"
+    if ($setupCode -eq 1 -or -not (Test-Path $setup)) { throw "setup failed (exit $setupCode). See $log" }
+    Set-Stage 8 ($(if ($setupCode -eq 0) { 'done' } else { 'failed' }))
     Stop-Progress done
 
     Write-Host ''
     Write-Host "OK: $exe ($version)"
     Write-Host "SHA256: $((Get-FileHash $exe).Hash)"
-    Write-Host "Defender exit code: $scanCode"
-    exit $(if ($scanCode -eq 0) { 0 } else { 2 })
+    Write-Host "SETUP: $setup"
+    Write-Host "SHA256: $((Get-FileHash $setup).Hash)"
+    Write-Host "Defender exit codes: exe $scanCode, setup $setupCode"
+    exit $(if ($scanCode -eq 0 -and $setupCode -eq 0) { 0 } else { 2 })
 }
 catch {
     if ($stage) { Set-Stage $stage failed }
