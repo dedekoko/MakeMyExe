@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- md2html:v1.3 src=CLAUDE.md sha=3643136998e26837 — مولَّد آلِيًّا من CLAUDE.md، لا تعدّله بيدك -->
+<!-- md2html:v1.3 src=CLAUDE.md sha=f9718b1d51e1efae — مولَّد آلِيًّا من CLAUDE.md، لا تعدّله بيدك -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -76,8 +76,8 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 أوّل مستعمل: تك نقلة (<code>D:\ai projects\TikNagla</code>)، ولا يُعدَّل مستودعها من هنا.</p>
 <details class="sec l2"><summary><h2 dir="auto" id="البنية">البنية<a class="anchor" href="#البنية" aria-label="رابط القسم">#</a></h2></summary>
 <ul>
-<li dir="auto"><code>makemyexe/</code>: برنامج <code>MakeMyExe.exe</code> (واجهة tkinter وsv-ttk بمظهر Fluent، وسطر أوامر). النواة المشتركة <code>core.py</code>، والنصوص في <code>locales/ar.json</code> بالدالّة <code>t()</code>، والأيقونات في <code>icons/icons.json</code> بالدالّة <code>icon()</code>، والافتراضيات في <code>defaults.json</code>.</li>
-<li dir="auto"><code>scripts/build-exe.ps1</code>: يبني <code>release\MakeMyExe.exe</code> بمحمّلنا، ويفحصه، ويختبر تشغيله، ويرفع PATCH مع كل بناء.</li>
+<li dir="auto"><code>makemyexe/</code>: برنامج <code>MakeMyExe.exe</code> (واجهة tkinter وsv-ttk بمظهر Fluent، وسطر أوامر). والمثبّتات بـ Inno Setup في <code>installer.py</code> (مثبّت لكل مستخدم، ومعرّف ثابت لكل اسم). النواة المشتركة <code>core.py</code>، والنصوص في <code>locales/ar.json</code> بالدالّة <code>t()</code>، والأيقونات في <code>icons/icons.json</code> بالدالّة <code>icon()</code>، والافتراضيات في <code>defaults.json</code>.</li>
+<li dir="auto"><code>scripts/build-exe.ps1</code>: يبني <code>release\MakeMyExe.exe</code> بمحمّلنا، ويفحصه، ويختبر تشغيله، ثم يصنع <code>MakeMyExe-Setup-&lt;الإصدار&gt;.exe</code> بأمر البرنامج الجديد <code>setup</code>، ويرفع PATCH مع كل بناء.</li>
 <li dir="auto"><code>scripts/build-bootloader.ps1</code>: ينزّل مصدر PyInstaller بالإصدار المطلوب، ويبني المحمّل بـ waf وMSVC، ويخرج العجلة في <code>dist\&lt;الإصدار&gt;\</code> مع <code>bootloader-hashes.json</code>، ويفشل إن طابقت بصمة المحمّل المبنيّ بصمة العجلة الرسمية.</li>
 <li dir="auto"><code>scripts/defender-scan.ps1</code>: يفحص ملفًّا أو مجلدًا بـ <code>MpCmdRun.exe</code> ويُرجع 0 إن كان نظيفًا و2 إن وُجد تهديد. لا يغيّر إعدادات ديفندر ولا يضيف استثناءات.</li>
 <li dir="auto"><code>scripts/install-into.ps1</code>: يثبّت العجلة في بيئة Python أخرى ويتحقّق من بصمات المحمّل المثبَّت.</li>

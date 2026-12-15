@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- md2html:v1.3 src=guide.md sha=0181c1a71e0f6832 — مولَّد آلِيًّا من guide.md، لا تعدّله بيدك -->
+<!-- md2html:v1.3 src=guide.md sha=8cfb6b4c9d0bd544 — مولَّد آلِيًّا من guide.md، لا تعدّله بيدك -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -68,7 +68,7 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <body>
 <header class="bar"><span class="path" title="docs/guide.md">docs/guide.md</span><button id="foldall" type="button">افتح الكل / اطوِ الكل</button><button id="theme" type="button">فاتح / داكن</button></header>
 <div class="layout">
-<nav class="toc" aria-label="الفهرس"><b>في هذه الصفحة</b><a class="l2" href="#ما-المشكلة-التي-يحلّها">ما المشكلة التي يحلّها</a><a class="l2" href="#البرنامج-makemyexeexe">البرنامج: MakeMyExe.exe</a><a class="l3" href="#بالواجهة">بالواجهة</a><a class="l3" href="#بسطر-الأوامر">بسطر الأوامر</a><a class="l3" href="#بناء-makemyexeexe-نفسه">بناء MakeMyExe.exe نفسه</a><a class="l2" href="#المتطلبات">المتطلبات</a><a class="l2" href="#الاستعمال-بالسكربتات">الاستعمال بالسكربتات</a><a class="l3" href="#1-بناء-المحمّل">1. بناء المحمّل</a><a class="l3" href="#2-تثبيته-في-بيئة-مشروع">2. تثبيته في بيئة مشروع</a><a class="l3" href="#3-فحص-الناتج-بديفندر">3. فحص الناتج بديفندر</a><a class="l3" href="#4-الإثبات-اختياري">4. الإثبات (اختياري)</a><a class="l2" href="#ربطه-بمشروع-آخر-مثل-تك-نقلة">ربطه بمشروع آخر (مثل تك نقلة)</a><a class="l2" href="#الاختبارات">الاختبارات</a></nav>
+<nav class="toc" aria-label="الفهرس"><b>في هذه الصفحة</b><a class="l2" href="#ما-المشكلة-التي-يحلّها">ما المشكلة التي يحلّها</a><a class="l2" href="#البرنامج-makemyexeexe">البرنامج: MakeMyExe.exe</a><a class="l3" href="#التثبيت">التثبيت</a><a class="l3" href="#بالواجهة">بالواجهة</a><a class="l3" href="#المثبّت-setup-للبرنامج-الذي-تبنيه">المثبّت Setup للبرنامج الذي تبنيه</a><a class="l3" href="#بسطر-الأوامر">بسطر الأوامر</a><a class="l3" href="#بناء-makemyexeexe-نفسه">بناء MakeMyExe.exe نفسه</a><a class="l2" href="#المتطلبات">المتطلبات</a><a class="l2" href="#الاستعمال-بالسكربتات">الاستعمال بالسكربتات</a><a class="l3" href="#1-بناء-المحمّل">1. بناء المحمّل</a><a class="l3" href="#2-تثبيته-في-بيئة-مشروع">2. تثبيته في بيئة مشروع</a><a class="l3" href="#3-فحص-الناتج-بديفندر">3. فحص الناتج بديفندر</a><a class="l3" href="#4-الإثبات-اختياري">4. الإثبات (اختياري)</a><a class="l2" href="#ربطه-بمشروع-آخر-مثل-تك-نقلة">ربطه بمشروع آخر (مثل تك نقلة)</a><a class="l2" href="#الاختبارات">الاختبارات</a></nav>
 <main>
 <h1 dir="auto" id="دليل-makemyexe">دليل MakeMyExe<a class="anchor" href="#دليل-makemyexe" aria-label="رابط القسم">#</a></h1>
 <details class="sec l2"><summary><h2 dir="auto" id="ما-المشكلة-التي-يحلّها">ما المشكلة التي يحلّها<a class="anchor" href="#ما-المشكلة-التي-يحلّها" aria-label="رابط القسم">#</a></h2></summary>
@@ -79,7 +79,9 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 </blockquote>
 </details>
 <details class="sec l2"><summary><h2 dir="auto" id="البرنامج-makemyexeexe">البرنامج: MakeMyExe.exe<a class="anchor" href="#البرنامج-makemyexeexe" aria-label="رابط القسم">#</a></h2></summary>
-<p dir="auto">ملف تنفيذي واحد في <code>release\MakeMyExe.exe</code>، له واجهة وسطر أوامر. يجمع الخطوات كلها، فلا يحتاج المشروع أن يضيف أوامر إلى سكربت بنائه.</p>
+<p dir="auto">برنامج له واجهة وسطر أوامر، يجمع الخطوات كلها، فلا يحتاج المشروع أن يضيف أوامر إلى سكربت بنائه. ويصنع أيضًا مثبّتًا Setup للبرنامج الذي يبنيه.</p>
+<h3 dir="auto" id="التثبيت">التثبيت<a class="anchor" href="#التثبيت" aria-label="رابط القسم">#</a></h3>
+<p dir="auto">شغّل <code>MakeMyExe-Setup-&lt;الإصدار&gt;.exe</code> من <code>release\</code> أو من صفحة الإصدارات في المستودع. يثبّت البرنامج لمستخدمك وحده بلا صلاحية مدير في <code>%LOCALAPPDATA%\Programs\MakeMyExe</code>، ويضيف اختصارًا في قائمة ابدأ، ويضيف مجلده إلى PATH فيعمل الأمر <code>MakeMyExe</code> في أيّ طرفية جديدة. ويُزال من «التطبيقات المثبّتة»، والإزالة تحذف مجلده من PATH. والإصدار الأحدث يُثبَّت فوق الأقدم.</p>
 <details class="sec l3"><summary><h3 dir="auto" id="بالواجهة">بالواجهة<a class="anchor" href="#بالواجهة" aria-label="رابط القسم">#</a></h3></summary>
 <p dir="auto">افتحه بنقرتين، ثم:</p>
 <ol>
@@ -87,24 +89,44 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <li dir="auto">يكتشف البرنامج بنفسه بيئة المشروع (مجلد <code>.venv</code> أو <code>venv</code> بجانب الملف أو فوقه بثلاثة مستويات)، وإصدار PyInstaller المثبّت فيها.</li>
 <li dir="auto">اضغط «ابنِ».</li>
 </ol>
-<p dir="auto">ويمرّ البناء بخمس مراحل تظهر علاماتها في النافذة، ويظهر سجلّها حيًّا، ثم النتيجة ومعها حكم ديفندر.</p>
+<p dir="auto">ويمرّ البناء بست مراحل تظهر علاماتها في النافذة، ويظهر سجلّها حيًّا، ثم النتيجة ومعها حكم ديفندر.</p>
 <details>
-<summary>المراحل الخمس</summary>
+<summary>المراحل الست</summary>
 
 <ol>
 <li dir="auto"><strong>تجهيز البيئة:</strong> يستعمل بيئة المشروع. وإن لم توجد أنشأ بيئة خاصة في <code>%LOCALAPPDATA%\MakeMyExe\venvs\</code>، وثبّت فيها <code>requirements.txt</code> إن وُجد بجانب الملف.</li>
 <li dir="auto"><strong>بناء المحمّل</strong> بالإصدار المطلوب، مرة واحدة لكل إصدار، في <code>%LOCALAPPDATA%\MakeMyExe\dist\</code>.</li>
 <li dir="auto"><strong>تثبيت المحمّل</strong> في البيئة، والتحقّق من بصماته.</li>
 <li dir="auto"><strong>PyInstaller</strong> بالخيارات المختارة. والناتج في <code>dist</code> بجانب البرنامج، أو في المجلد المختار.</li>
-<li dir="auto"><strong>فحص ديفندر</strong> للتبليغ فقط.</li>
+<li dir="auto"><strong>صنع المثبّت</strong> إن اخترت «أنشئ مثبّتًا Setup» (انظر القسم التالي).</li>
+<li dir="auto"><strong>فحص ديفندر</strong> للبرنامج وللمثبّت، للتبليغ فقط.</li>
 </ol>
 </details>
 
-<p dir="auto">الإعدادات (زرّ «الإعدادات») تُحفظ في <code>%APPDATA%\MakeMyExe\settings.json</code> وتعمل فورًا: الإصدار الافتراضي، وPython الأساسي، ومجلد الإخراج، والخيارات، والمظهر. وزرّ «انسخ تقرير المشكلة» ينسخ الإصدار والنظام وآخر السجلّ، بلا مسارات شخصية. والسجلّ نفسه في <code>%LOCALAPPDATA%\MakeMyExe\logs\</code>.</p>
+</details>
+<details class="sec l3"><summary><h3 dir="auto" id="المثبّت-setup-للبرنامج-الذي-تبنيه">المثبّت Setup للبرنامج الذي تبنيه<a class="anchor" href="#المثبّت-setup-للبرنامج-الذي-تبنيه" aria-label="رابط القسم">#</a></h3></summary>
+<p dir="auto">اختر «أنشئ مثبّتًا Setup» واكتب «إصدار البرنامج» بثلاثة مقاطع، فيخرج بجانب البرنامج <code>&lt;الاسم&gt;-Setup-&lt;الإصدار&gt;.exe</code>. ويُصنع بـ Inno Setup 6، فيلزم أن يكون مثبّتًا.</p>
+<details>
+<summary>ما يفعله المثبّت الناتج</summary>
+
+<ul>
+<li dir="auto">يثبّت لمستخدم واحد بلا صلاحية مدير في <code>%LOCALAPPDATA%\Programs\&lt;الاسم&gt;</code>.</li>
+<li dir="auto">اختصار في قائمة ابدأ، واختصار على سطح المكتب باختيار من يثبّت.</li>
+<li dir="auto">إزالة من «التطبيقات المثبّتة» بأيقونة البرنامج.</li>
+<li dir="auto">معالج بالعربية أو الإنجليزية بحسب لغة النظام.</li>
+<li dir="auto">معرّف ثابت لكل اسم برنامج، فالإصدار الأحدث يُثبَّت فوق الأقدم ولا يتكرّر في القائمة.</li>
+<li dir="auto">«أضف مجلد البرنامج إلى PATH» لبرامج سطر الأوامر، والإزالة تحذفه.</li>
+<li dir="auto">يقبل البرنامج ملفًّا واحدًا أو مجلدًا (حين تُطفأ «ملف واحد»).</li>
+<li dir="auto">غير موقَّع رقميًّا، فقد يعرض SmartScreen تحذيرًا أوّل مرة.</li>
+</ul>
+</details>
+
+<p dir="auto">الإعدادات (زرّ «الإعدادات») تُحفظ في <code>%APPDATA%\MakeMyExe\settings.json</code> وتعمل فورًا: الإصدار الافتراضي، وPython الأساسي، ومجلد الإخراج، واسم الناشر في المثبّت، ومسار ISCC.exe، والخيارات، والمظهر. وزرّ «انسخ تقرير المشكلة» ينسخ الإصدار والنظام وآخر السجلّ، بلا مسارات شخصية. والسجلّ نفسه في <code>%LOCALAPPDATA%\MakeMyExe\logs\</code>.</p>
 </details>
 <details class="sec l3"><summary><h3 dir="auto" id="بسطر-الأوامر">بسطر الأوامر<a class="anchor" href="#بسطر-الأوامر" aria-label="رابط القسم">#</a></h3></summary>
-<pre dir="ltr"><code class="language-powershell">&amp; &quot;D:\ai projects\MakeMyExe\release\MakeMyExe.exe&quot; build &quot;&lt;المشروع&gt;\main.py&quot; --name MyApp | Out-Host; $LASTEXITCODE
+<pre dir="ltr"><code class="language-powershell">MakeMyExe build &quot;&lt;المشروع&gt;\main.py&quot; --name MyApp --setup --app-version 1.0.0 | Out-Host; $LASTEXITCODE
 </code></pre>
+<p dir="auto">بعد التثبيت يكفي <code>MakeMyExe</code>؛ وقبله المسار الكامل <code>&amp; &quot;D:\ai projects\MakeMyExe\release\MakeMyExe.exe&quot;</code>.</p>
 <details>
 <summary>الأوامر والمعاملات</summary>
 
@@ -113,8 +135,12 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <th dir="auto">ما يفعله</th>
 </tr>
 </thead><tbody><tr>
-<td dir="auto"><code>build &lt;ملف&gt; [--python P] [--name N] [--icon I] [--out D] [--pyinstaller-version V] [--[no-]windowed] [--[no-]onefile] [--[no-]scan] [-- &lt;معاملات PyInstaller&gt;]</code></td>
-<td dir="auto">يبني ويفحص</td>
+<td dir="auto"><code>build &lt;ملف&gt; [--python P] [--name N] [--icon I] [--out D] [--pyinstaller-version V] [--[no-]windowed] [--[no-]onefile] [--[no-]scan] [--[no-]setup] [--app-version X.Y.Z] [--publisher P] [--[no-]add-to-path] [-- &lt;معاملات PyInstaller&gt;]</code></td>
+<td dir="auto">يبني، ويصنع المثبّت إن طُلب، ويفحص</td>
+</tr>
+<tr>
+<td dir="auto"><code>setup &lt;exe أو مجلد&gt; --app-version X.Y.Z [--name N] [--icon I] [--out D] [--publisher P] [--[no-]add-to-path] [--[no-]scan]</code></td>
+<td dir="auto">يصنع مثبّتًا لبرنامج مبنيّ من قبل، ويفحصه</td>
 </tr>
 <tr>
 <td dir="auto"><code>bootloader [--pyinstaller-version V]</code></td>
@@ -133,7 +159,7 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <td dir="auto">رقم الإصدار</td>
 </tr>
 </tbody></table></div>
-<p dir="auto">رموز الخروج: <code>0</code> نجاح ونظيف، و<code>2</code> نجح البناء لكن ديفندر وجد تهديدًا، و<code>1</code> فشل.</p>
+<p dir="auto">رموز الخروج: <code>0</code> نجاح ونظيف، و<code>2</code> نجح البناء لكن ديفندر وجد تهديدًا في البرنامج أو المثبّت، و<code>1</code> فشل. والسطور الأخيرة <code>EXE:</code> و<code>SETUP:</code> و<code>SCAN:</code> تقرؤها السكربتات.</p>
 <p dir="auto">ما بعد <code>--</code> يُمرَّر إلى PyInstaller كما هو، مثل <code>-- --add-data &quot;assets;assets&quot;</code>.</p>
 </details>
 
@@ -144,7 +170,7 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <h3 dir="auto" id="بناء-makemyexeexe-نفسه">بناء MakeMyExe.exe نفسه<a class="anchor" href="#بناء-makemyexeexe-نفسه" aria-label="رابط القسم">#</a></h3>
 <pre dir="ltr"><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File &quot;D:\ai projects\MakeMyExe\scripts\build-exe.ps1&quot;
 </code></pre>
-<p dir="auto">يُبنى البرنامج نفسه بمحمّلنا المبنيّ من المصدر، ثم يُفحص بديفندر، ثم يُختبر تشغيله بالأمرين <code>--version</code> و<code>info</code>. وكل بناء يرفع المقطع الثالث من الإصدار، و<code>-KeepVersion</code> يعيد البناء بالرقم نفسه، و<code>-Bump minor|major</code> يرفع المقطعين الأعلى. وإعداداتك المحفوظة تصير افتراضيات النسخة المبنيّة، عدا Python الأساسي ومجلد الإخراج لأنهما يخصّان هذا الجهاز.</p>
+<p dir="auto">يُبنى البرنامج نفسه بمحمّلنا المبنيّ من المصدر، ثم يُفحص بديفندر، ثم يُختبر تشغيله بالأمرين <code>--version</code> و<code>info</code>، ثم يصنع البرنامج الجديد مثبّته بأمره <code>setup</code> في <code>release\MakeMyExe-Setup-&lt;الإصدار&gt;.exe</code> ويفحصه. وكل بناء يرفع المقطع الثالث من الإصدار، و<code>-KeepVersion</code> يعيد البناء بالرقم نفسه، و<code>-Bump minor|major</code> يرفع المقطعين الأعلى. وإعداداتك المحفوظة تصير افتراضيات النسخة المبنيّة، عدا Python الأساسي ومجلد الإخراج لأنهما يخصّان هذا الجهاز.</p>
 </details>
 <h2 dir="auto" id="المتطلبات">المتطلبات<a class="anchor" href="#المتطلبات" aria-label="رابط القسم">#</a></h2>
 <details>
@@ -164,6 +190,11 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <td dir="auto">Python</td>
 <td dir="auto">3.12.8</td>
 <td dir="auto"><code>py -3.12</code></td>
+</tr>
+<tr>
+<td dir="auto">Inno Setup 6، للمثبّتات فقط</td>
+<td dir="auto">6.x</td>
+<td dir="auto"><code>%LOCALAPPDATA%\Programs\Inno Setup 6</code> أو <code>Program Files</code>، أو مسار في الإعدادات</td>
 </tr>
 <tr>
 <td dir="auto">اتصال بالإنترنت</td>
