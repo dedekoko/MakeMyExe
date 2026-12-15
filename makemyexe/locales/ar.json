@@ -1,0 +1,75 @@
+{
+  "app.title": "MakeMyExe",
+  "app.subtitle": "ابنِ برنامج Python ملفًّا تنفيذيًّا بمحمّل مبنيّ من المصدر، ثم افحصه بديفندر",
+  "app.version": "الإصدار {version}",
+
+  "section.project": "المشروع",
+  "section.options": "الخيارات",
+  "section.progress": "التقدّم",
+
+  "field.script": "ملف البرنامج: py أو spec",
+  "field.python": "بيئة Python",
+  "field.name": "اسم الملف التنفيذي",
+  "field.icon": "أيقونة ico، اختيارية",
+  "field.output": "مجلد الإخراج",
+  "field.pyinstaller": "إصدار PyInstaller",
+  "field.extra": "معاملات إضافية لـ PyInstaller",
+
+  "opt.windowed": "برنامج نوافذ بلا طرفية: windowed",
+  "opt.onefile": "ملف واحد: onefile",
+  "opt.scan": "افحص الناتج بديفندر بعد البناء",
+
+  "btn.browse": "اختر…",
+  "btn.build": "ابنِ",
+  "btn.stop": "أوقف",
+  "btn.settings": "الإعدادات",
+  "btn.report": "انسخ تقرير المشكلة",
+  "btn.save": "احفظ",
+  "btn.cancel": "إلغاء",
+  "btn.open_output": "افتح مجلد الناتج",
+
+  "tip.script": "الملف الرئيسي لبرنامجك، أو ملف spec إن كان للمشروع ملف بناء جاهز",
+  "tip.python": "ملف python.exe في بيئة المشروع، ويُكتشف تلقائيًّا من مجلد venv. وإن لم توجد بيئة أُنشئت بيئة خاصة للبناء",
+  "tip.pyinstaller": "يُؤخذ من بيئة المشروع إن كان PyInstaller مثبّتًا فيها، وإلا فمن الإعدادات",
+  "tip.extra": "تُمرَّر كما هي إلى PyInstaller، مثل: --add-data assets;assets",
+  "tip.build": "يبني المحمّل إن لم يُبنَ لهذا الإصدار، ويثبّته في البيئة، ثم يشغّل PyInstaller ويفحص الناتج",
+  "tip.report": "ينسخ الإصدار والنظام وآخر السجلّ، بلا مسارات شخصية، لتلصقه عند وصف المشكلة",
+  "tip.scan": "فحص للتبليغ فقط: لا يحجر الملف ولا يغيّر إعدادات ديفندر",
+
+  "stage.python": "تجهيز بيئة Python",
+  "stage.bootloader": "بناء المحمّل من المصدر (إن لزم)",
+  "stage.install": "تثبيت المحمّل في البيئة",
+  "stage.pyinstaller": "تشغيل PyInstaller",
+  "stage.scan": "فحص ديفندر",
+
+  "result.ok": "اكتمل البناء\n{path}",
+  "result.clean": "ديفندر: نظيف",
+  "result.threat": "ديفندر: وجد تهديدًا: {detail}",
+  "result.scan_error": "ديفندر: تعذّر الفحص",
+  "result.scan_skipped": "ديفندر: لم يُفحص",
+  "result.failed": "فشل البناء: {error}",
+  "result.stopped": "أُوقف البناء",
+
+  "err.no_script": "اختر ملف البرنامج أوّلًا",
+  "err.script_missing": "الملف غير موجود: {path}",
+  "err.no_python": "لم أجد Python. ثبّته أو حدّد مساره في الإعدادات",
+  "err.busy": "يجري بناء الآن",
+
+  "settings.title": "الإعدادات",
+  "settings.base_python": "Python الأساسي لإنشاء البيئات (فارغ = تلقائي)",
+  "settings.default_version": "إصدار PyInstaller الافتراضي",
+  "settings.default_output": "مجلد الإخراج الافتراضي (فارغ = dist بجانب البرنامج)",
+  "settings.theme": "المظهر",
+  "settings.theme.system": "حسب النظام",
+  "settings.theme.light": "فاتح",
+  "settings.theme.dark": "داكن",
+  "settings.saved": "حُفظت الإعدادات",
+
+  "report.copied": "نُسخ تقرير المشكلة",
+  "dialog.pick_script": "اختر ملف البرنامج",
+  "dialog.pick_python": "اختر python.exe",
+  "dialog.pick_icon": "اختر أيقونة",
+  "dialog.pick_output": "اختر مجلد الإخراج",
+
+  "cli.description": "يبني برنامج Python ملفًّا تنفيذيًّا بمحمّل PyInstaller مبنيّ من المصدر، ثم يفحصه بديفندر. بلا معاملات تُفتح الواجهة."
+}

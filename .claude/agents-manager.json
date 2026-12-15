@@ -1,11 +1,7 @@
 {
   "notApplicable": {
-    "ui-strings": "أداة سطر أوامر بلا واجهة",
-    "ui-icons": "أداة سطر أوامر بلا واجهة",
-    "fluent-ui": "أداة سطر أوامر بلا واجهة",
-    "config-guard": "لا قيم تشغيل ولا أسرار؛ المدخلات معاملات سطر أوامر",
-    "error-reporting": "سكربتات بناء تكتب سجلّها في work/<الإصدار>/build.log ولا برنامج يُشغَّل عند المستخدم",
-    "self-spread": "ليست تطبيق جوال"
+    "self-spread": "ليست تطبيق جوال",
+    "config-guard": "لا أسرار ولا نقاط وصول؛ الإعدادات في لوحة الإعدادات والافتراضيات في makemyexe/defaults.json"
   },
-  "ignorePaths": ["work/", "dist/", "proof/out/", "progress/"]
+  "ignorePaths": ["work/", "dist/", "proof/out/", "progress/", "release/", ".venv-build/"]
 }
