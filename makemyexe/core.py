@@ -4,7 +4,8 @@ run_build() takes a BuildRequest and reports through an emit(kind, **data) callb
     emit("stage", n=1..5, state="running"|"done"|"failed"|"skipped")
     emit("line", text=...)            one output line of a running tool
     emit("result", ok=bool, exe=path|None, scan="clean"|"threat"|"error"|"skipped", detail=str)
-Stages: 1 Python env, 2 bootloader build (only when missing), 3 install bootloader, 4 PyInstaller, 5 Defender scan.
+Stages: 1 Python env, 2 bootloader build (only when missing), 3 install bootloader, 4 PyInstaller,
+5 Setup installer (optional), 6 Defender scan of the exe and the installer.
 """
 from __future__ import annotations
 
@@ -21,12 +22,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
+from . import installer
 from .support import APP, data_dir, scripts_dir, t
 
 log = logging.getLogger(APP)
 Emit = Callable[..., None]
 
-STAGES = ("stage.python", "stage.bootloader", "stage.install", "stage.pyinstaller", "stage.scan")
+STAGES = ("stage.python", "stage.bootloader", "stage.install", "stage.pyinstaller", "stage.setup", "stage.scan")
 NO_WINDOW = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW: no console flashes from the GUI
 
 
@@ -53,6 +55,11 @@ class BuildRequest:
     extra_args: list = field(default_factory=list)
     base_python: str = ""
     default_version: str = "6.22.3"
+    make_setup: bool = False
+    app_version: str = "1.0.0"
+    publisher: str = ""
+    add_to_path: bool = False
+    iscc: str = ""
 
 
 class Runner:
@@ -179,10 +186,10 @@ def pyinstaller_args(req: BuildRequest, workpath: Path) -> list:
 
 # ---------------------------------------------------------------- the build
 def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) -> dict:
-    """Runs the five stages. Returns the result dict that is also emitted as 'result'."""
+    """Runs the six stages. Returns the result dict that is also emitted as 'result'."""
     runner = runner or Runner(emit)
     stage = 0
-    result = {"ok": False, "exe": None, "scan": "skipped", "detail": ""}
+    result = {"ok": False, "exe": None, "setup": None, "scan": "skipped", "detail": ""}
     try:
         script = req.script.resolve()
         if not script.is_file():
@@ -240,17 +247,28 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
         result["exe"] = str(exe)
         emit("stage", n=4, state="done")
 
-        # 5. Defender scan
+        # 5. Setup installer
         stage = 5
-        if req.scan:
+        if req.make_setup:
             emit("stage", n=5, state="running")
-            code, lines = runner.powershell("defender-scan.ps1", "-Path", str(exe))
-            last = next((x for x in reversed(lines) if x.startswith("DEFENDER:")), "")
-            result["scan"] = {0: "clean", 2: "threat"}.get(code, "error")
-            result["detail"] = last.split("::", 1)[1].strip() if "::" in last else ""
-            emit("stage", n=5, state="done" if code == 0 else "failed")
+            spec = installer.SetupSpec(
+                source=exe, name=req.name or default_name(script), version=req.app_version,
+                output_dir=exe.parent, publisher=req.publisher,
+                icon=req.icon, add_to_path=req.add_to_path)
+            result["setup"] = str(make_setup(spec, runner, req.iscc))
+            emit("stage", n=5, state="done")
         else:
             emit("stage", n=5, state="skipped")
+
+        # 6. Defender scan
+        stage = 6
+        if req.scan:
+            emit("stage", n=6, state="running")
+            targets = [exe] + ([Path(result["setup"])] if result["setup"] else [])
+            result["scan"], result["detail"] = scan_paths(targets, runner)
+            emit("stage", n=6, state="done" if result["scan"] == "clean" else "failed")
+        else:
+            emit("stage", n=6, state="skipped")
         result["ok"] = True
     except Stopped:
         if stage:
@@ -263,6 +281,57 @@ def run_build(req: BuildRequest, emit: Emit, runner: Optional[Runner] = None) ->
         log.error("build failed: %s", e)
     emit("result", **result)
     log.info("RESULT %s", json.dumps(result, ensure_ascii=False))
+    return result
+
+
+def make_setup(spec: "installer.SetupSpec", runner: Runner, iscc_setting: str = "") -> Path:
+    """Writes the .iss next to the build data and compiles it; returns the Setup exe path."""
+    iscc = installer.find_iscc(iscc_setting)
+    if not iscc:
+        raise BuildError(t("err.no_iscc"))
+    try:
+        iss = installer.write_iss(spec, data_dir() / "setup" / spec.name.replace(" ", ""))
+    except installer.SetupError as e:
+        raise BuildError(t(f"err.setup_{e}")) from e
+    code, _ = runner.run([str(iscc), "/Qp", str(iss)])
+    out = installer.setup_path(spec)
+    if code != 0 or not out.is_file():
+        raise BuildError(t("err.setup_failed"))
+    return out
+
+
+def scan_paths(paths: list, runner: Runner) -> tuple[str, str]:
+    """Scans each path with Defender. Returns (worst of clean/error/threat, threat details)."""
+    worst, details = "clean", []
+    rank = {"clean": 0, "error": 1, "threat": 2}
+    for p in paths:
+        code, lines = runner.powershell("defender-scan.ps1", "-Path", str(p))
+        status = {0: "clean", 2: "threat"}.get(code, "error")
+        last = next((x for x in reversed(lines) if x.startswith("DEFENDER:")), "")
+        if "::" in last:
+            details.append(f"{Path(p).name}: {last.split('::', 1)[1].strip()}")
+        if rank[status] > rank[worst]:
+            worst = status
+    return worst, "; ".join(details)
+
+
+def run_setup_only(spec: "installer.SetupSpec", emit: Emit, scan: bool = True, iscc_setting: str = "",
+                   runner: Optional[Runner] = None) -> dict:
+    """Makes a Setup for an existing build (the CLI `setup` command and MakeMyExe's own release)."""
+    runner = runner or Runner(emit)
+    result = {"ok": False, "exe": str(spec.source), "setup": None, "scan": "skipped", "detail": ""}
+    try:
+        emit("stage", n=5, state="running")
+        result["setup"] = str(make_setup(spec, runner, iscc_setting))
+        emit("stage", n=5, state="done")
+        if scan:
+            emit("stage", n=6, state="running")
+            result["scan"], result["detail"] = scan_paths([Path(result["setup"])], runner)
+            emit("stage", n=6, state="done" if result["scan"] == "clean" else "failed")
+        result["ok"] = True
+    except (BuildError, Stopped) as e:
+        result["detail"] = str(e) or "stopped"
+    emit("result", **result)
     return result
 
 

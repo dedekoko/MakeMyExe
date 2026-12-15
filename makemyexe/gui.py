@@ -128,6 +128,9 @@ class App:
             "windowed": tk.BooleanVar(value=self.settings["windowed"]),
             "onefile": tk.BooleanVar(value=self.settings["onefile"]),
             "scan": tk.BooleanVar(value=self.settings["scan_after_build"]),
+            "setup": tk.BooleanVar(value=self.settings["make_setup"]),
+            "add_to_path": tk.BooleanVar(value=self.settings["add_to_path"]),
+            "app_version": tk.StringVar(value="1.0.0"),
         }
         self.vars["script"].trace_add("write", lambda *_: self._script_changed())
         self._build_ui()
@@ -159,13 +162,17 @@ class App:
         o = section(r, "section.options", "settings", self.images)
         self._entry_row(o, 0, "field.pyinstaller", "version", "tip.pyinstaller")
         self._entry_row(o, 1, "field.extra", "extra", "tip.extra")
-        checks = ttk.Frame(o)
-        checks.grid(row=2, column=0, columnspan=3, sticky="e", pady=(8, 0))
-        for key, var in (("opt.windowed", "windowed"), ("opt.onefile", "onefile"), ("opt.scan", "scan")):
-            cb = ttk.Checkbutton(checks, text=t(key), variable=self.vars[var])
-            cb.pack(side="right", padx=(12, 0))
-            if var == "scan":
-                Tooltip(cb, t("tip.scan"))
+        self._entry_row(o, 2, "field.app_version", "app_version", "tip.app_version")
+        tips = {"scan": "tip.scan", "setup": "tip.setup", "add_to_path": "tip.add_to_path"}
+        for row, group in ((3, (("opt.windowed", "windowed"), ("opt.onefile", "onefile"), ("opt.scan", "scan"))),
+                           (4, (("opt.setup", "setup"), ("opt.add_to_path", "add_to_path")))):
+            checks = ttk.Frame(o)
+            checks.grid(row=row, column=0, columnspan=3, sticky="e", pady=(8, 0))
+            for key, var in group:
+                cb = ttk.Checkbutton(checks, text=t(key), variable=self.vars[var])
+                cb.pack(side="right", padx=(12, 0))
+                if var in tips:
+                    Tooltip(cb, t(tips[var]))
 
         g = section(r, "section.progress", "running", self.images)
         self.stage_rows = []
@@ -282,6 +289,8 @@ class App:
             pyinstaller_version=v["version"].get().strip(), windowed=v["windowed"].get(), onefile=v["onefile"].get(),
             scan=v["scan"].get(), extra_args=_split_args(v["extra"].get()),
             base_python=self.settings["base_python"], default_version=self.settings["pyinstaller_version"],
+            make_setup=v["setup"].get(), app_version=v["app_version"].get().strip(),
+            publisher=self.settings["publisher"], add_to_path=v["add_to_path"].get(), iscc=self.settings["iscc_path"],
         )
         for img in self.stage_rows:
             img.configure(image=self.images.get("pending"))
@@ -332,7 +341,10 @@ class App:
         self.btn_open.configure(state="normal")
         scan = {"clean": t("result.clean"), "threat": t("result.threat", detail=d["detail"]),
                 "error": t("result.scan_error"), "skipped": t("result.scan_skipped")}[d["scan"]]
-        self._set_result(t("result.ok", path=d["exe"]) + "\n" + scan,
+        text = t("result.ok", path=d["exe"])
+        if d.get("setup"):
+            text += "\n" + t("result.setup", path=d["setup"])
+        self._set_result(text + "\n" + scan,
                          {"clean": "ok", "threat": "fail", "error": "warning", "skipped": "warning"}[d["scan"]])
 
     def _set_result(self, text, icon_name):
@@ -374,21 +386,28 @@ class SettingsDialog:
             "windowed": tk.BooleanVar(value=st["windowed"]),
             "onefile": tk.BooleanVar(value=st["onefile"]),
             "scan_after_build": tk.BooleanVar(value=st["scan_after_build"]),
+            "make_setup": tk.BooleanVar(value=st["make_setup"]),
+            "add_to_path": tk.BooleanVar(value=st["add_to_path"]),
+            "publisher": tk.StringVar(value=st["publisher"]),
+            "iscc_path": tk.StringVar(value=st["iscc_path"]),
         }
         rows = (("settings.base_python", "base_python"), ("settings.default_version", "pyinstaller_version"),
-                ("settings.default_output", "output_dir"))
+                ("settings.default_output", "output_dir"), ("settings.publisher", "publisher"),
+                ("settings.iscc", "iscc_path"))
         for i, (key, var) in enumerate(rows):
             ttk.Label(body, text=t(key), style="TLabel").grid(row=i, column=2, sticky="e", padx=(8, 0), pady=4)
             ttk.Entry(body, textvariable=self.v[var], width=40).grid(row=i, column=0, columnspan=2, sticky="ew", pady=4)
-        ttk.Label(body, text=t("settings.theme"), style="TLabel").grid(row=3, column=2, sticky="e", padx=(8, 0), pady=4)
+        th = len(rows)
+        ttk.Label(body, text=t("settings.theme"), style="TLabel").grid(row=th, column=2, sticky="e", padx=(8, 0), pady=4)
         self.theme_names = {k: t(f"settings.theme.{k}") for k in ("system", "light", "dark")}
         combo = ttk.Combobox(body, state="readonly", values=list(self.theme_names.values()), justify="right")
         combo.set(self.theme_names.get(st["theme"], self.theme_names["system"]))
-        combo.grid(row=3, column=0, columnspan=2, sticky="ew", pady=4)
+        combo.grid(row=th, column=0, columnspan=2, sticky="ew", pady=4)
         self.combo = combo
         for i, (key, var) in enumerate((("opt.windowed", "windowed"), ("opt.onefile", "onefile"),
-                                        ("opt.scan", "scan_after_build"))):
-            ttk.Checkbutton(body, text=t(key), variable=self.v[var]).grid(row=4 + i, column=0, columnspan=3, sticky="e", pady=4)
+                                        ("opt.scan", "scan_after_build"), ("opt.setup", "make_setup"),
+                                        ("opt.add_to_path", "add_to_path"))):
+            ttk.Checkbutton(body, text=t(key), variable=self.v[var]).grid(row=th + 1 + i, column=0, columnspan=3, sticky="e", pady=4)
         bar = ttk.Frame(w, padding=(16, 0, 16, 16))
         bar.pack(fill="x")
         ttk.Button(bar, text=t("btn.save"), style="Accent.TButton", command=self.save).pack(side="right")

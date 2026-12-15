@@ -5,8 +5,8 @@
 أوّل مستعمل: تك نقلة (`D:\ai projects\TikNagla`)، ولا يُعدَّل مستودعها من هنا.
 
 ## البنية
-- `makemyexe/`: برنامج `MakeMyExe.exe` (واجهة tkinter وsv-ttk بمظهر Fluent، وسطر أوامر). النواة المشتركة `core.py`، والنصوص في `locales/ar.json` بالدالّة `t()`، والأيقونات في `icons/icons.json` بالدالّة `icon()`، والافتراضيات في `defaults.json`.
-- `scripts/build-exe.ps1`: يبني `release\MakeMyExe.exe` بمحمّلنا، ويفحصه، ويختبر تشغيله، ويرفع PATCH مع كل بناء.
+- `makemyexe/`: برنامج `MakeMyExe.exe` (واجهة tkinter وsv-ttk بمظهر Fluent، وسطر أوامر). والمثبّتات بـ Inno Setup في `installer.py` (مثبّت لكل مستخدم، ومعرّف ثابت لكل اسم). النواة المشتركة `core.py`، والنصوص في `locales/ar.json` بالدالّة `t()`، والأيقونات في `icons/icons.json` بالدالّة `icon()`، والافتراضيات في `defaults.json`.
+- `scripts/build-exe.ps1`: يبني `release\MakeMyExe.exe` بمحمّلنا، ويفحصه، ويختبر تشغيله، ثم يصنع `MakeMyExe-Setup-<الإصدار>.exe` بأمر البرنامج الجديد `setup`، ويرفع PATCH مع كل بناء.
 - `scripts/build-bootloader.ps1`: ينزّل مصدر PyInstaller بالإصدار المطلوب، ويبني المحمّل بـ waf وMSVC، ويخرج العجلة في `dist\<الإصدار>\` مع `bootloader-hashes.json`، ويفشل إن طابقت بصمة المحمّل المبنيّ بصمة العجلة الرسمية.
 - `scripts/defender-scan.ps1`: يفحص ملفًّا أو مجلدًا بـ `MpCmdRun.exe` ويُرجع 0 إن كان نظيفًا و2 إن وُجد تهديد. لا يغيّر إعدادات ديفندر ولا يضيف استثناءات.
 - `scripts/install-into.ps1`: يثبّت العجلة في بيئة Python أخرى ويتحقّق من بصمات المحمّل المثبَّت.

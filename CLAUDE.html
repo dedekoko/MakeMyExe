@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- md2html:v1.3 src=CLAUDE.md sha=5d4afd802029aaf6 — مولَّد آلِيًّا من CLAUDE.md، لا تعدّله بيدك -->
+<!-- md2html:v1.3 src=CLAUDE.md sha=f9718b1d51e1efae — مولَّد آلِيًّا من CLAUDE.md، لا تعدّله بيدك -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -66,7 +66,7 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 </style>
 </head>
 <body>
-<header class="bar"><span class="path" title="CLAUDE.md">CLAUDE.md</span><button id="theme" type="button">فاتح / داكن</button></header>
+<header class="bar"><span class="path" title="CLAUDE.md">CLAUDE.md</span><button id="foldall" type="button">افتح الكل / اطوِ الكل</button><button id="theme" type="button">فاتح / داكن</button></header>
 <div class="layout">
 <nav class="toc" aria-label="الفهرس"><b>في هذه الصفحة</b><a class="l2" href="#الغرض">الغرض</a><a class="l2" href="#البنية">البنية</a><a class="l2" href="#الأوامر">الأوامر</a><a class="l2" href="#قواعد-خاصة">قواعد خاصة</a></nav>
 <main>
@@ -74,21 +74,27 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <h2 dir="auto" id="الغرض">الغرض<a class="anchor" href="#الغرض" aria-label="رابط القسم">#</a></h2>
 <p dir="auto">بناء محمّل PyInstaller (bootloader) من مصدره الرسمي على هذا الجهاز وإخراجه عجلة <code>.whl</code>، وفحص الملفات بديفندر بعد البناء.
 أوّل مستعمل: تك نقلة (<code>D:\ai projects\TikNagla</code>)، ولا يُعدَّل مستودعها من هنا.</p>
-<h2 dir="auto" id="البنية">البنية<a class="anchor" href="#البنية" aria-label="رابط القسم">#</a></h2>
+<details class="sec l2"><summary><h2 dir="auto" id="البنية">البنية<a class="anchor" href="#البنية" aria-label="رابط القسم">#</a></h2></summary>
 <ul>
+<li dir="auto"><code>makemyexe/</code>: برنامج <code>MakeMyExe.exe</code> (واجهة tkinter وsv-ttk بمظهر Fluent، وسطر أوامر). والمثبّتات بـ Inno Setup في <code>installer.py</code> (مثبّت لكل مستخدم، ومعرّف ثابت لكل اسم). النواة المشتركة <code>core.py</code>، والنصوص في <code>locales/ar.json</code> بالدالّة <code>t()</code>، والأيقونات في <code>icons/icons.json</code> بالدالّة <code>icon()</code>، والافتراضيات في <code>defaults.json</code>.</li>
+<li dir="auto"><code>scripts/build-exe.ps1</code>: يبني <code>release\MakeMyExe.exe</code> بمحمّلنا، ويفحصه، ويختبر تشغيله، ثم يصنع <code>MakeMyExe-Setup-&lt;الإصدار&gt;.exe</code> بأمر البرنامج الجديد <code>setup</code>، ويرفع PATCH مع كل بناء.</li>
 <li dir="auto"><code>scripts/build-bootloader.ps1</code>: ينزّل مصدر PyInstaller بالإصدار المطلوب، ويبني المحمّل بـ waf وMSVC، ويخرج العجلة في <code>dist\&lt;الإصدار&gt;\</code> مع <code>bootloader-hashes.json</code>، ويفشل إن طابقت بصمة المحمّل المبنيّ بصمة العجلة الرسمية.</li>
 <li dir="auto"><code>scripts/defender-scan.ps1</code>: يفحص ملفًّا أو مجلدًا بـ <code>MpCmdRun.exe</code> ويُرجع 0 إن كان نظيفًا و2 إن وُجد تهديد. لا يغيّر إعدادات ديفندر ولا يضيف استثناءات.</li>
 <li dir="auto"><code>scripts/install-into.ps1</code>: يثبّت العجلة في بيئة Python أخرى ويتحقّق من بصمات المحمّل المثبَّت.</li>
 <li dir="auto"><code>proof/</code>: برنامج تجريبي وسكربت الإثبات (بناؤه بالمحمّلين وفحصهما).</li>
 <li dir="auto"><code>tests/</code>: اختبارات pytest (<code>-n auto</code>).</li>
 </ul>
+</details>
 <h2 dir="auto" id="الأوامر">الأوامر<a class="anchor" href="#الأوامر" aria-label="رابط القسم">#</a></h2>
 <ul>
-<li dir="auto">البناء: <code>powershell -File scripts\build-bootloader.ps1 -PyInstallerVersion 6.22.3</code></li>
+<li dir="auto">بناء المحمّل: <code>powershell -File scripts\build-bootloader.ps1 -PyInstallerVersion 6.22.3</code></li>
+<li dir="auto">بناء البرنامج: <code>powershell -File scripts\build-exe.ps1</code> (<code>-KeepVersion</code> أو <code>-Bump minor|major</code>)</li>
 <li dir="auto">الاختبارات: <code>.venv\Scripts\python -m pytest -n auto</code></li>
 </ul>
 <h2 dir="auto" id="قواعد-خاصة">قواعد خاصة<a class="anchor" href="#قواعد-خاصة" aria-label="رابط القسم">#</a></h2>
 <ul>
+<li dir="auto"><code>MakeMyExe.exe</code> برنامج نوافذ (<code>--windowed</code>)، وسطر أوامره يتّصل بطرفية من استدعاه. ولا يُجعل برنامج طرفية: Windows Terminal يُبقي نافذة فارغة بجانب الواجهة، ولا تُخفى.</li>
+<li dir="auto">Tk لا يعكس اتجاه النص: النصوص العربية تبدأ بكلمة عربية، والمصطلح اللاتيني بعدها، بلا أقواس حوله.</li>
 <li dir="auto">الأمر <code>python</code> وحده يفتح اختصار المتجر على هذا الجهاز؛ السكربتات تستعمل <code>py -3.12</code> أو مسار بيئة صريح.</li>
 <li dir="auto">إصدار MakeMyExe في <code>version.json</code> (ثلاثة مقاطع). وإصدار العجلة الناتجة هو إصدار PyInstaller نفسه لا إصدارنا.</li>
 <li dir="auto">لا وعد بأن المحمّل المبنيّ يلغي كشف ديفندر: النتائج تُقاس وتُكتب كما هي في <code>docs/results.md</code>.</li>

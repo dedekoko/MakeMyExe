@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- md2html:v1.3 src=results.md sha=8391d695cb680ec8 — مولَّد آلِيًّا من results.md، لا تعدّله بيدك -->
+<!-- md2html:v1.3 src=results.md sha=61b7ea22b228d0c5 — مولَّد آلِيًّا من results.md، لا تعدّله بيدك -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -68,16 +68,29 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <body>
 <header class="bar"><span class="path" title="docs/results.md">docs/results.md</span><button id="foldall" type="button">افتح الكل / اطوِ الكل</button><button id="theme" type="button">فاتح / داكن</button></header>
 <div class="layout">
-<nav class="toc" aria-label="الفهرس"><b>في هذه الصفحة</b><a class="l2" href="#الخلاصة">الخلاصة</a><a class="l2" href="#التفاصيل">التفاصيل</a><a class="l2" href="#ما-يُقاس-بعد-ذلك">ما يُقاس بعد ذلك</a></nav>
+<nav class="toc" aria-label="الفهرس"><b>في هذه الصفحة</b><a class="l2" href="#الخلاصة">الخلاصة</a><a class="l2" href="#التفاصيل">التفاصيل</a></nav>
 <main>
 <h1 dir="auto" id="نتيجة-القياس">نتيجة القياس<a class="anchor" href="#نتيجة-القياس" aria-label="رابط القسم">#</a></h1>
-<h2 dir="auto" id="الخلاصة">الخلاصة<a class="anchor" href="#الخلاصة" aria-label="رابط القسم">#</a></h2>
+<details class="sec l2"><summary><h2 dir="auto" id="الخلاصة">الخلاصة<a class="anchor" href="#الخلاصة" aria-label="رابط القسم">#</a></h2></summary>
 <ul>
-<li dir="auto">بُني المحمّل من مصدر PyInstaller 6.22.3 بمترجم MSVC 14.44 من Visual Studio 2022 Community. وبصمات المحمّلات الأربعة كلها <strong>مختلفة</strong> عن العجلة الرسمية.</li>
-<li dir="auto">البرنامج التجريبي المبنيّ بالمحمّل الجديد (<code>--windowed --onefile</code>) <strong>يعمل</strong>.</li>
-<li dir="auto">فحص ديفندر للنسختين: <strong>كلتاهما نظيفة</strong>، الرسمية والمبنيّة.</li>
-<li dir="auto">لذلك لا يُثبت هذا القياس شيئًا عن كشف <code>Trojan:Win32/Bearfoos.B!ml</code> في <code>TikNagla.exe</code>، لأن البرنامج التجريبي الصغير لم يُكشف حتى بالمحمّل الرسمي. والقياس الحاسم أن يُبنى تك نقلة نفسه بالمحمّل الجديد ويُفحص.</li>
+<li dir="auto"><p dir="auto">بُني المحمّل من مصدر PyInstaller 6.22.3 بمترجم MSVC 14.44 من Visual Studio 2022 Community. وبصمات المحمّلات الأربعة كلها <strong>مختلفة</strong> عن العجلة الرسمية.</p>
+</li>
+<li dir="auto"><p dir="auto">البرنامج التجريبي المبنيّ بالمحمّل الجديد (<code>--windowed --onefile</code>) <strong>يعمل</strong>.</p>
+</li>
+<li dir="auto"><p dir="auto">فحص ديفندر للنسختين: <strong>كلتاهما نظيفة</strong>، الرسمية والمبنيّة.</p>
+</li>
+<li dir="auto"><p dir="auto">البرنامج التجريبي وحده لا يُثبت شيئًا عن كشف <code>Trojan:Win32/Bearfoos.B!ml</code>، لأنه لم يُكشف حتى بالمحمّل الرسمي.</p>
+</li>
+<li dir="auto"><p dir="auto"><strong>القياس الحاسم في تك نقلة نفسه:</strong></p>
+<ul>
+<li dir="auto"><code>TikNagla.exe</code> 1.0.0 بالمحمّل الرسمي يُكشف بالفحص نفسه <code>Bearfoos.B!ml</code>.</li>
+<li dir="auto">تك نقلة 1.0.1 المبنيّ بالمحمّل الجديد: الملفات الخمسة <strong>نظيفة</strong>.</li>
+<li dir="auto">تثبيته الفعلي لم يُحدث كشفًا جديدًا.</li>
 </ul>
+<p dir="auto">هذا قياس واحد بتواقيع اليوم. لا يضمن ألّا يُكشف إصدار لاحق، والفحص يبقى بعد كل بناء.</p>
+</li>
+</ul>
+</details>
 <details class="sec l2"><summary><h2 dir="auto" id="التفاصيل">التفاصيل<a class="anchor" href="#التفاصيل" aria-label="رابط القسم">#</a></h2></summary>
 <details>
 <summary>القياس الأوّل، 2026-12-15</summary>
@@ -170,9 +183,34 @@ footer.foot{margin-top:48px;padding-top:12px;border-top:1px solid var(--border);
 <details class="lead"><summary>ملاحظة</summary><p dir="auto">البناء غير متطابق البايتات بين مرة وأخرى، لأن MSVC يكتب طابعًا زمنيًّا في الملف التنفيذي. فلكل بناء بصماته، ويكتبها في <code>dist\&lt;الإصدار&gt;\bootloader-hashes.json</code>. ويتحقّق <code>install-into.ps1</code> من بصمات آخر بناء.</p></details>
 </details>
 
+<details>
+<summary>القياس الثاني: تك نقلة، 2026-12-15</summary>
+
+<p dir="auto">قاسته جلسة تك نقلة، ونقلته إلى هنا كما أبلغته. والربط في طلب الدمج dedekoko/TikNagla#18.</p>
+<div class="tbl"><table><thead><tr>
+<th dir="auto">البند</th>
+<th dir="auto">النتيجة</th>
+</tr>
+</thead><tbody><tr>
+<td dir="auto">المحرّك</td>
+<td dir="auto">منصّة ديفندر 4.18.26110.10</td>
+</tr>
+<tr>
+<td dir="auto"><code>TikNagla.exe</code> 1.0.0، بالمحمّل الرسمي</td>
+<td dir="auto">يُكشف: <code>Trojan:Win32/Bearfoos.B!ml</code></td>
+</tr>
+<tr>
+<td dir="auto">تك نقلة 1.0.1، بالمحمّل المبنيّ هنا (<code>install-into.ps1</code> نجح وتحقّق من البصمات)</td>
+<td dir="auto"><code>defender-scan.ps1</code> نظيف للملفات الخمسة: <code>TikNagla.exe</code> في المجلد، والملف الواحد <code>--onefile</code>، والمثبّتان، وملف APK</td>
+</tr>
+<tr>
+<td dir="auto">تثبيت 1.0.1 الفعلي في Temp</td>
+<td dir="auto">لا كشف جديد بعد 30 ثانية، والبرنامج يعمل (<code>--selfcheck</code> أعاد 0)</td>
+</tr>
+</tbody></table></div>
+<p dir="auto">تبقى الحماية الفورية في ديفندر قادرة على حجر ملف أثناء تثبيته أو تشغيله. وتتغيّر التواقيع ونماذج التعلّم الآلي مع الوقت، لذلك يُفحص كل بناء.</p>
 </details>
-<h2 dir="auto" id="ما-يُقاس-بعد-ذلك">ما يُقاس بعد ذلك<a class="anchor" href="#ما-يُقاس-بعد-ذلك" aria-label="رابط القسم">#</a></h2>
-<p dir="auto">يُبنى تك نقلة بالمحمّل الجديد، ثم يُفحص <code>TikNagla.exe</code> بالأمر <code>scripts\defender-scan.ps1</code>، وتُكتب النتيجة هنا كما هي. وتبقى الحماية الفورية في ديفندر قادرة على حجر الملف أثناء التثبيت أو التشغيل، ولو نجح الفحص اليدوي.</p>
+</details>
 
 <footer class="foot">مولَّد آلِيًّا من <code>results.md</code> — التعديل في ملف الـ MD ثم يُحدَّث هذا الملف تلقائيًّا.</footer>
 </main>

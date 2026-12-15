@@ -2,3 +2,6 @@
 {"agent":"ui-strings","mode":"changed","date":"2026-12-15T00:00:00Z","commit":"c05c221","result":"ok","note":"نقل 9 رسائل BuildError في core.py إلى ar.json؛ gui.py تقرير فقط"}
 {"agent":"fluent-ui","mode":"changed","date":"2026-12-15T00:00:00Z","commit":"c05c221","result":"ok","note":"gui.py: themed tk.Text log and settings Toplevel for dark mode, muted label contrast, 4px grid spacing"}
 {"agent":"requests-tracker","mode":"changed","date":"2026-12-15T01:00:00Z","commit":"5bdf747","result":"ok","note":"#5: لا ملف طلبات للمشروع؛ الملف العام فُحص ولا بند يكمله الطلب: نُقل 0، حُدّث 0"}
+{"agent":"ui-strings","mode":"changed","date":"2026-12-15T12:00:00Z","commit":"ab8f669","result":"ok","note":"PR 6: كل نص ظاهر في الفرق يمر عبر t()؛ لا نقص ولا تعديل؛ pytest 34 ناجح"}
+{"agent":"fluent-ui","mode":"changed","date":"2026-12-15T01:15:09Z","commit":"c43ada5","result":"ok","note":"PR 6: إضافات gui.py تتبع المساعدات المشتركة وشبكة 4px؛ لا تعديل شكلي؛ تلميح add_to_path ناقص نصه (ui-strings)؛ pytest 34 ناجح"}
+{"agent":"requests-tracker","mode":"changed","date":"2026-12-15T01:15:44Z","commit":"a36f64b","result":"ok","note":"#6: لا ملف طلبات للمشروع؛ الملف العام فُحص ولا بند يكمله الطلب: نُقل 0، حُدّث 0"}

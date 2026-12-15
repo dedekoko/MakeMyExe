@@ -2,11 +2,9 @@
   "app.title": "MakeMyExe",
   "app.subtitle": "ابنِ برنامج Python ملفًّا تنفيذيًّا بمحمّل مبنيّ من المصدر، ثم افحصه بديفندر",
   "app.version": "الإصدار {version}",
-
   "section.project": "المشروع",
   "section.options": "الخيارات",
   "section.progress": "التقدّم",
-
   "field.script": "ملف البرنامج: py أو spec",
   "field.python": "بيئة Python",
   "field.name": "اسم الملف التنفيذي",
@@ -14,11 +12,9 @@
   "field.output": "مجلد الإخراج",
   "field.pyinstaller": "إصدار PyInstaller",
   "field.extra": "معاملات إضافية لـ PyInstaller",
-
   "opt.windowed": "برنامج نوافذ بلا طرفية: windowed",
   "opt.onefile": "ملف واحد: onefile",
   "opt.scan": "افحص الناتج بديفندر بعد البناء",
-
   "btn.browse": "اختر…",
   "btn.build": "ابنِ",
   "btn.stop": "أوقف",
@@ -27,7 +23,6 @@
   "btn.save": "احفظ",
   "btn.cancel": "إلغاء",
   "btn.open_output": "افتح مجلد الناتج",
-
   "tip.script": "الملف الرئيسي لبرنامجك، أو ملف spec إن كان للمشروع ملف بناء جاهز",
   "tip.python": "ملف python.exe في بيئة المشروع، ويُكتشف تلقائيًّا من مجلد venv. وإن لم توجد بيئة أُنشئت بيئة خاصة للبناء",
   "tip.pyinstaller": "يُؤخذ من بيئة المشروع إن كان PyInstaller مثبّتًا فيها، وإلا فمن الإعدادات",
@@ -35,13 +30,11 @@
   "tip.build": "يبني المحمّل إن لم يُبنَ لهذا الإصدار، ويثبّته في البيئة، ثم يشغّل PyInstaller ويفحص الناتج",
   "tip.report": "ينسخ الإصدار والنظام وآخر السجلّ، بلا مسارات شخصية، لتلصقه عند وصف المشكلة",
   "tip.scan": "فحص للتبليغ فقط: لا يحجر الملف ولا يغيّر إعدادات ديفندر",
-
   "stage.python": "تجهيز بيئة Python",
   "stage.bootloader": "بناء المحمّل من المصدر (إن لزم)",
   "stage.install": "تثبيت المحمّل في البيئة",
   "stage.pyinstaller": "تشغيل PyInstaller",
   "stage.scan": "فحص ديفندر",
-
   "result.ok": "اكتمل البناء\n{path}",
   "result.clean": "ديفندر: نظيف",
   "result.threat": "ديفندر: وجد تهديدًا: {detail}",
@@ -49,7 +42,6 @@
   "result.scan_skipped": "ديفندر: لم يُفحص",
   "result.failed": "فشل البناء: {error}",
   "result.stopped": "أُوقف البناء",
-
   "err.no_script": "اختر ملف البرنامج أوّلًا",
   "err.script_missing": "الملف غير موجود: {path}",
   "err.no_python": "لم أجد Python. ثبّته أو حدّد مساره في الإعدادات",
@@ -62,7 +54,6 @@
   "err.no_base_python": "لم أجد Python لإنشاء بيئة البناء",
   "err.venv_failed": "فشل إنشاء بيئة البناء",
   "err.requirements_failed": "فشل تثبيت requirements.txt",
-
   "settings.title": "الإعدادات",
   "settings.base_python": "Python الأساسي لإنشاء البيئات (فارغ = تلقائي)",
   "settings.default_version": "إصدار PyInstaller الافتراضي",
@@ -72,12 +63,27 @@
   "settings.theme.light": "فاتح",
   "settings.theme.dark": "داكن",
   "settings.saved": "حُفظت الإعدادات",
-
   "report.copied": "نُسخ تقرير المشكلة",
   "dialog.pick_script": "اختر ملف البرنامج",
   "dialog.pick_python": "اختر python.exe",
   "dialog.pick_icon": "اختر أيقونة",
   "dialog.pick_output": "اختر مجلد الإخراج",
-
-  "cli.description": "يبني برنامج Python ملفًّا تنفيذيًّا بمحمّل PyInstaller مبنيّ من المصدر، ثم يفحصه بديفندر. بلا معاملات تُفتح الواجهة."
+  "cli.description": "يبني برنامج Python ملفًّا تنفيذيًّا بمحمّل PyInstaller مبنيّ من المصدر، ثم يفحصه بديفندر. بلا معاملات تُفتح الواجهة.",
+  "stage.setup": "صنع المثبّت Setup",
+  "opt.setup": "أنشئ مثبّتًا Setup",
+  "opt.add_to_path": "أضف مجلد البرنامج إلى PATH",
+  "field.app_version": "إصدار البرنامج",
+  "tip.setup": "مثبّت لمستخدمك بلا صلاحية مدير، فيه اختصار في قائمة ابدأ وإزالة من التطبيقات المثبّتة، ويُصنع بـ Inno Setup",
+  "tip.app_version": "ثلاثة مقاطع مثل 1.0.0، ويظهر في المثبّت وفي التطبيقات المثبّتة",
+  "settings.publisher": "اسم الناشر في المثبّت (فارغ = اسم البرنامج)",
+  "settings.iscc": "مسار ISCC.exe من Inno Setup (فارغ = تلقائي)",
+  "result.setup": "المثبّت\n{path}",
+  "err.no_iscc": "لم أجد Inno Setup 6. ثبّته أو حدّد مسار ISCC.exe في الإعدادات",
+  "err.setup_failed": "فشل صنع المثبّت",
+  "err.setup_name": "اسم البرنامج للمثبّت: حروف لاتينية وأرقام ومسافة ونقطة وشرطة فقط",
+  "err.setup_version": "إصدار البرنامج يجب أن يكون ثلاثة مقاطع مثل 1.0.0",
+  "err.setup_source": "لم أجد البرنامج المبنيّ لصنع المثبّت منه",
+  "err.setup_icon": "ملف الأيقونة غير موجود",
+  "err.setup_publisher": "اسم الناشر لا يقبل علامة الاقتباس",
+  "tip.add_to_path": "لبرامج سطر الأوامر: يُستدعى البرنامج باسمه من أيّ طرفية جديدة، والإزالة تحذفه من PATH"
 }

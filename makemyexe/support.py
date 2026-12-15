@@ -75,7 +75,7 @@ def icon(name: str) -> tuple[str, str, str]:
 
 # ---------------------------------------------------------------- settings
 # Keys that describe this machine only; build-exe.ps1 does not copy them into the bundled defaults.
-MACHINE_KEYS = ("base_python", "output_dir")
+MACHINE_KEYS = ("base_python", "output_dir", "iscc_path")
 
 
 def defaults() -> dict:
