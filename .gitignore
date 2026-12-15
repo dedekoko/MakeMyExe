@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# مخرجات البناء والتنزيل (تُعاد بالسكربت)
+work/
+dist/
+proof/out/
+progress/
+
+# أسرار ومفاتيح
+.env
+SECRETS.local.*
+*أسرار*
+*.pfx
+*.jks
+*.keystore
+key.properties
+keystore.properties
