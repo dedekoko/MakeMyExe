@@ -1,12 +1,14 @@
 name: CI
+# Minutes-saving rules (global requests item 11): no runs on drafts, no re-run on main after merge
+# (the PR head was already checked), one job. Windows is required: the bootloader needs MSVC.
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 jobs:
   build-and-test:
+    if: github.event.pull_request.draft == false
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
