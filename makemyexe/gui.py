@@ -163,7 +163,7 @@ class App:
         self._entry_row(o, 0, "field.pyinstaller", "version", "tip.pyinstaller")
         self._entry_row(o, 1, "field.extra", "extra", "tip.extra")
         self._entry_row(o, 2, "field.app_version", "app_version", "tip.app_version")
-        tips = {"scan": "tip.scan", "setup": "tip.setup"}
+        tips = {"scan": "tip.scan", "setup": "tip.setup", "add_to_path": "tip.add_to_path"}
         for row, group in ((3, (("opt.windowed", "windowed"), ("opt.onefile", "onefile"), ("opt.scan", "scan"))),
                            (4, (("opt.setup", "setup"), ("opt.add_to_path", "add_to_path")))):
             checks = ttk.Frame(o)
